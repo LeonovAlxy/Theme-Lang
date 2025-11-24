@@ -1,18 +1,21 @@
 import { useState } from "react";
 import "./App.css";
 import Header from "./Comps/Header";
+import { LanguageProvider } from "./Comps/LanguageContext";
+import { ThemeProvider } from "./Comps/ThemeContext";
 import UserProfile from "./Comps/UserProfile";
+import ControlsPanel from "./Comps/ControlsPanel";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
-      <Header />
-      <UserProfile />
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <ThemeProvider>
+        <LanguageProvider>
+          <Header />
+          <UserProfile />
+          <ControlsPanel />
+        </LanguageProvider>
+      </ThemeProvider>
     </>
   );
 }
